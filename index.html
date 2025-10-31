@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage of Ukraine - Interactive Map</title>
+    <link rel="stylesheet" href="style/main.css">
+    <!--Icon-->
+    <link rel="icon" 
+    href="img/1699061737_klev-club-p-trafareti-gerb-ukraini-9.png" 
+    type="image/png">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>Heritage of Ukraine</h1>
+            <p>Explore the rich cultural traditions across different regions</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="map-section">
+            <div class="section-header">
+                <h2>Interactive Cultural Map</h2>
+            </div>
+            <div class="map-container">
+                <div class="map-wrapper">
+                    <img src="img/images.png" alt="map of Ukraine" class="map-image">
+                    <div class="map-locations">
+                        <div class="location" data-location="lviv" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Lviv</span>
+                        </div>
+                        <div class="location" data-location="poltava" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Poltava</span>
+                        </div>
+                        <div class="location" data-location="kosiv" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Kosiv</span>
+                        </div>
+                        <div class="location" data-location="kyiv" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Kyiv</span>
+                        </div>
+                        <div class="location" data-location="kharkiv" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Kharkiv</span>
+                        </div>
+                        <div class="location" data-location="petrykivka" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Petrykivka</span>
+                        </div>
+                        <div class="location" data-location="dnipro" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Dnipro</span>
+                        </div>
+                        <div class="location" data-location="odesa" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Odesa</span>
+                        </div>
+                        <div class="location" data-location="kherson" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Kherson</span>
+                        </div>
+                        <div class="location" data-location="chernihiv" tabindex="0">
+                            <div class="location-pin"></div>
+                            <span class="location-name">Chernihiv</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div id="content-display" class="content-display">
+                <div class="welcome-message">
+                    <h2>Welcome to Ukrainian Heritage Map</h2>
+                    <p>Click on any location to discover unique cultural traditions</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script/main.js"></script>
+</body>
+</html>

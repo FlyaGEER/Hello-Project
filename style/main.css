@@ -1,0 +1,498 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-blue: #0057b7;
+    --secondary-blue: #0047a1;
+    --primary-yellow: #ffd700;
+    --secondary-yellow: #ffed4e;
+    --accent-yellow: #fff9c4;
+    --white: #ffffff;
+    --light-bg: #f8fbff;
+    --text-dark: #1a1a1a;
+    --text-light: #4a4a4a;
+    --shadow-sm: 0 2px 8px rgba(0, 87, 183, 0.12);
+    --shadow-md: 0 4px 16px rgba(0, 87, 183, 0.15);
+    --shadow-lg: 0 8px 32px rgba(0, 87, 183, 0.18);
+    --border-radius: clamp(12px, 2vw, 16px);
+    --transition: all 0.3s ease;
+}
+
+/* Base Styles */
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #e6f0ff 0%, #fff5e6 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header - оптимизирован для всех устройств */
+.header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-yellow) 100%);
+    color: var(--white);
+    padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 2rem);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
+
+.header-content {
+    max-width: min(1200px, 95vw);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+}
+
+.header p {
+    font-size: clamp(0.9rem, 3vw, 1.3rem);
+    opacity: 0.95;
+    font-weight: 500;
+    max-width: min(600px, 90vw);
+    margin: 0 auto;
+}
+
+/* Main Container */
+.main-container {
+    max-width: min(1200px, 95vw);
+    margin: 0 auto;
+    padding: clamp(1rem, 3vw, 2rem) clamp(0.5rem, 2vw, 1rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 3rem);
+}
+
+/* Map Section */
+.map-section {
+    width: 100%;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+.section-header h2 {
+    color: var(--primary-blue);
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.map-container {
+    background: linear-gradient(145deg, var(--white), var(--light-bg));
+    border-radius: var(--border-radius);
+    padding: clamp(1rem, 2vw, 1.5rem);
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--primary-blue);
+    max-width: min(600px, 95vw);
+    margin: 0 auto;
+}
+
+.map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: min(75%, 400px);
+    overflow: hidden;
+    border-radius: calc(var(--border-radius) - 4px);
+}
+
+.map-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    z-index: 1;
+}
+
+.map-locations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+/* Location Pins - адаптивные размеры */
+.location {
+    position: absolute;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    touch-action: manipulation;
+}
+
+.location-pin {
+    width: clamp(20px, 4vw, 24px);
+    height: clamp(20px, 4vw, 24px);
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    border: clamp(2px, 0.5vw, 3px) solid var(--primary-yellow);
+    border-radius: 50%;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.location:hover .location-pin {
+    background: linear-gradient(135deg, var(--primary-yellow), var(--secondary-yellow));
+    border-color: var(--primary-blue);
+    transform: scale(1.2);
+}
+
+.location-name {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    color: var(--primary-yellow);
+    padding: clamp(4px, 1vw, 6px) clamp(8px, 2vw, 12px);
+    border-radius: 8px;
+    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--primary-yellow);
+    transition: var(--transition);
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.location:hover .location-name {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(12px);
+}
+
+/* Позиционирование меток */
+.location[data-location="lviv"] { top: 32%; left: 13%; }
+.location[data-location="poltava"] { top: 28%; left: 68%; }
+.location[data-location="kosiv"] { top: 47%; left: 18%; }
+.location[data-location="kyiv"] { top: 28%; left: 48%; }
+.location[data-location="kharkiv"] { top: 33%; left: 80%; }
+.location[data-location="petrykivka"] { top: 42%; left: 65%; }
+.location[data-location="dnipro"] { top: 48%; left: 72%; }
+.location[data-location="odesa"] { top: 71%; left: 48%; }
+.location[data-location="kherson"] { top: 67%; left: 59%; }
+.location[data-location="chernihiv"] { top: 15%; left: 52%; }
+
+/* Content Section */
+.content-section {
+    background: linear-gradient(145deg, var(--white), var(--light-bg));
+    border-radius: var(--border-radius);
+    padding: clamp(1.5rem, 3vw, 2rem);
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--primary-blue);
+    max-width: min(800px, 95vw);
+    margin: 0 auto;
+}
+
+.content-display {
+    min-height: min(50vh, 300px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-message {
+    text-align: center;
+    color: var(--primary-blue);
+    max-width: min(600px, 90vw);
+    margin: 0 auto;
+}
+
+.welcome-message h2 {
+    margin-bottom: clamp(0.8rem, 2vw, 1rem);
+    font-size: clamp(1.5rem, 4vw, 1.8rem);
+    font-weight: 700;
+}
+
+.welcome-message p {
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    color: var(--secondary-blue);
+    font-weight: 500;
+}
+
+/* Location Content */
+.location-content {
+    text-align: center;
+    width: 100%;
+}
+
+.location-content h2 {
+    color: var(--primary-blue);
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(1.5rem, 4vw, 1.8rem);
+    font-weight: 700;
+}
+
+.media-container {
+    margin: clamp(1.5rem, 3vw, 2rem) 0;
+}
+
+.media-content {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    align-items: center;
+}
+
+.media-row {
+    display: flex;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.media-item {
+    flex: 1;
+    min-width: min(280px, 100%);
+    max-width: min(350px, 100%);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Адаптивные размеры медиа */
+.media-item img,
+.media-item iframe {
+    width: 100%;
+    border-radius: calc(var(--border-radius) - 4px);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--primary-yellow);
+}
+
+.media-item img {
+    height: clamp(180px, 25vw, 200px);
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.media-item iframe {
+    height: clamp(180px, 25vw, 200px);
+    border: none;
+}
+
+.video-caption {
+    margin-top: clamp(6px, 1vw, 8px);
+    font-size: clamp(0.75rem, 2vw, 0.85rem);
+    color: var(--text-light);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Description Content */
+.description-content {
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.description-content p {
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    line-height: 1.7;
+    color: var(--text-dark);
+    background: linear-gradient(135deg, var(--light-bg), var(--accent-yellow));
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border-radius: calc(var(--border-radius) - 4px);
+    border-left: 4px solid var(--primary-blue);
+    box-shadow: var(--shadow-sm);
+    margin: 0 auto clamp(1rem, 2vw, 1.5rem) auto;
+    max-width: min(600px, 95vw);
+    text-align: left;
+}
+
+.description-content h2 {
+    font-size: clamp(1.3rem, 3vw, 1.5rem);
+    padding: clamp(0.8rem, 2vw, 1rem) clamp(1rem, 2vw, 1.5rem);
+    margin: clamp(1rem, 2vw, 1.5rem) 0 clamp(0.8rem, 1.5vw, 1rem) 0;
+}
+
+.description-content .media-row {
+    margin: clamp(1rem, 2vw, 1.5rem) 0;
+}
+
+/* Active State */
+.location.active .location-pin {
+    background: linear-gradient(135deg, var(--primary-yellow), var(--accent-yellow));
+    border-color: var(--primary-blue);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0.4);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        transform: scale(1.1);
+    }
+}
+
+/* Fullscreen Overlay */
+.fullscreen-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.fullscreen-overlay__img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    border-radius: calc(var(--border-radius) - 4px);
+}
+
+.fullscreen-close {
+    position: absolute;
+    top: clamp(1rem, 3vw, 2rem);
+    right: clamp(1rem, 3vw, 2rem);
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    border: none;
+    border-radius: 50%;
+    width: clamp(35px, 8vw, 50px);
+    height: clamp(35px, 8vw, 50px);
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Mobile First Optimizations */
+@media (max-width: 768px) {
+    .map-wrapper {
+        padding-bottom: min(100%, 500px);
+    }
+    
+    .location-name {
+        opacity: 1;
+        visibility: visible;
+        font-size: 0.7rem;
+    }
+    
+    .media-row {
+        flex-direction: column;
+    }
+    
+    .media-item {
+        min-width: 100%;
+        max-width: 100%;
+    }
+    
+    /* Адаптивное позиционирование для мобильных */
+    .location[data-location="lviv"] { top: 36%; left: 12%; }
+    .location[data-location="poltava"] { top: 32%; left: 68%; }
+    .location[data-location="kosiv"] { top: 49%; left: 18%; }
+    .location[data-location="kyiv"] { top: 35%; left: 49%; }
+    .location[data-location="kharkiv"] { top: 38%; left: 80%; }
+    .location[data-location="petrykivka"] { top: 43%; left: 68%; }
+    .location[data-location="dnipro"] { top: 48%; left: 72%; }
+    .location[data-location="odesa"] { top: 67%; left: 48%; }
+    .location[data-location="kherson"] { top: 63%; left: 59%; }
+    .location[data-location="chernihiv"] { top: 22%; left: 50%; }
+}
+
+/* Desktop Enhancements */
+@media (min-width: 1024px) {
+    .media-row {
+        gap: 2rem;
+    }
+    
+    .media-item {
+        min-width: 300px;
+        max-width: 400px;
+    }
+    
+    .media-item img,
+    .media-item iframe {
+        height: 220px;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .location:hover .location-pin {
+        transform: none;
+    }
+    
+    .location:active .location-pin {
+        transform: scale(1.2);
+    }
+    
+    .location-name {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* High DPI Screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .location-pin {
+        border-width: 2.5px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+    
+    .location.active .location-pin {
+        animation: none;
+    }
+}
+
+/* Focus Management */
+.location:focus-visible {
+    outline: 2px solid var(--primary-yellow);
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+
+/* Print Styles */
+@media print {
+    .header {
+        background: #0057b7 !important;
+        color: white !important;
+    }
+    
+    .map-container,
+    .content-section {
+        box-shadow: none;
+        border: 2px solid #0057b7;
+    }
+    
+    .location-pin {
+        background: #0057b7 !important;
+        border-color: #ffd700 !important;
+    }
+}
